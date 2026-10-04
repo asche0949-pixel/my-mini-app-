@@ -43,105 +43,8 @@
             gap: 16px;
         }
 
-        #gateScreen {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 18px;
-            padding: 24px 0;
-            width: 100%;
-        }
-
-        .gate-logo {
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            background: #192742;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 38px;
-            border: 2px solid var(--accent-blue);
-            box-shadow: 0 0 25px rgba(36, 161, 222, 0.3);
-        }
-
-        .gate-title {
-            font-size: 22px;
-            font-weight: 800;
-        }
-
-        .gate-sub {
-            font-size: 13px;
-            color: var(--text-gray);
-            line-height: 1.5;
-            padding: 0 10px;
-        }
-
-        .gate-channels-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .gate-channel-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .gate-ch-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-align: left;
-        }
-
-        .gate-ch-icon {
-            font-size: 20px;
-            background: #1c2b47;
-            padding: 8px;
-            border-radius: 50%;
-        }
-
-        .btn-join {
-            background: var(--primary-blue);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 8px 16px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-join.joined {
-            background: #12283a;
-            color: #10b981;
-            border: 1px solid #10b981;
-        }
-
-        .btn-verify-main {
-            background: linear-gradient(135deg, #0088cc, #24a1de);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            padding: 16px;
-            font-size: 16px;
-            font-weight: 800;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 10px;
-            box-shadow: 0 4px 20px rgba(0, 136, 204, 0.4);
-        }
-
         #mainApp {
-            display: none;
+            display: flex;
             width: 100%;
             flex-direction: column;
             gap: 16px;
@@ -218,18 +121,6 @@
 
         .btn-sm-secondary {
             background-color: #1c2b47;
-            margin-right: 6px;
-        }
-
-        .btn-claim {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
         }
 
         .input-group {
@@ -314,7 +205,7 @@
             height: 60px;
             background-color: #0b111e;
             border-top: 1px solid var(--border-color);
-            display: none;
+            display: flex;
             justify-content: space-around;
             align-items: center;
             z-index: 1000;
@@ -354,52 +245,7 @@
 
     <div class="container">
         
-        <!-- GATE SCREEN -->
-        <div id="gateScreen">
-            <div class="gate-logo">🎁</div>
-            <div class="gate-title">Join Our Channels</div>
-            <div class="gate-sub">Plus Appን ለመጠቀም መጀመሪያ ከታች ያሉትን 3 ቻናሎች ይቀላቀሉ!</div>
-
-            <div class="gate-channels-list">
-                <div class="gate-channel-card">
-                    <div class="gate-ch-info">
-                        <div class="gate-ch-icon">📢</div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 14px;">PlusTechHub</div>
-                            <div style="font-size: 11px; color: var(--text-gray);">ተጭነው ቻናሉን ይቀላቀሉ</div>
-                        </div>
-                    </div>
-                    <button class="btn-join" id="btn-ch-1" onclick="joinChannel('https://t.me/PlusTechHub', 'btn-ch-1')">Join</button>
-                </div>
-
-                <div class="gate-channel-card">
-                    <div class="gate-ch-info">
-                        <div class="gate-ch-icon">📢</div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 14px;">Eth Online Job</div>
-                            <div style="font-size: 11px; color: var(--text-gray);">ተጭነው ቻናሉን ይቀላቀሉ</div>
-                        </div>
-                    </div>
-                    <button class="btn-join" id="btn-ch-2" onclick="joinChannel('https://t.me/Eth_online_job', 'btn-ch-2')">Join</button>
-                </div>
-
-                <div class="gate-channel-card">
-                    <div class="gate-ch-info">
-                        <div class="gate-ch-icon">📢</div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 14px;">AlphaTech Earn</div>
-                            <div style="font-size: 11px; color: var(--text-gray);">ተጭነው ቻናሉን ይቀላቀሉ</div>
-                        </div>
-                    </div>
-                    <button class="btn-join" id="btn-ch-3" onclick="joinChannel('https://t.me/Alphatech_earn', 'btn-ch-3')">Join</button>
-                </div>
-            </div>
-
-            <!-- እዚህ ጋር ሲነካ በቀጥታ ያለምንም እንቅፋት ወደ አፑ ያስገባል -->
-            <button class="btn-verify-main" id="verifyBtnMain" onclick="doVerifyGate()">✓ Verify Membership</button>
-        </div>
-
-        <!-- MAIN APP -->
+        <!-- MAIN APP (ቀጥታ ይከፈታል) -->
         <div id="mainApp">
             
             <!-- HOME TAB -->
@@ -416,56 +262,13 @@
                 <div class="card">
                     <h3 style="font-size: 15px;">Ways to Earn Money</h3>
                     <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
-                        <button class="btn-sm" style="padding: 14px; text-align: left; display: flex; justify-content: space-between; align-items: center;" onclick="switchTab('tasks')">
-                            <span>🎯 Complete Channel Tasks</span>
-                            <b style="color: #ffffff;">+2.00 ETB</b>
-                        </button>
-                        <button class="btn-sm btn-sm-secondary" style="padding: 14px; text-align: left; display: flex; justify-content: space-between; align-items: center; margin-right: 0;" onclick="switchTab('invite')">
+                        <button class="btn-sm btn-sm-secondary" style="padding: 14px; text-align: left; display: flex; justify-content: space-between; align-items: center;" onclick="switchTab('invite')">
                             <span>👥 Invite Friends</span>
                             <b style="color: var(--accent-blue);">+3.00 ETB</b>
                         </button>
                     </div>
                 </div>
 
-            </div>
-
-            <!-- TASKS TAB -->
-            <div id="tab-tasks" class="tab-content">
-                <h3 style="font-size: 16px;">🎯 Complete Tasks & Earn</h3>
-                
-                <div class="card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="font-size: 24px; background: #1c2b47; padding: 6px; border-radius: 50%;">📢</div>
-                            <div>
-                                <div style="font-weight: 700; font-size: 14px;">Money Power</div>
-                                <div style="font-size: 11px; color: var(--text-gray);">ቻናሉን ይቀላቀሉ (+2.00 ETB)</div>
-                            </div>
-                        </div>
-                        <span style="color: #10b981; font-weight: bold; font-size: 13px;">+2.00 ETB</span>
-                    </div>
-                    <div style="display: flex; gap: 8px; margin-top: 4px;">
-                        <button class="btn-sm btn-sm-secondary" id="btn-t1" style="flex: 1;" onclick="joinChannel('https://t.me/money_power54', 'btn-t1')">1. Join</button>
-                        <button class="btn-claim" style="flex: 1.2;" id="btn-task-money" onclick="claimTaskDirect('task_money_power', 'btn-task-money')">🎁 Claim 2 ETB</button>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <div style="font-size: 24px; background: #1c2b47; padding: 6px; border-radius: 50%;">📢</div>
-                            <div>
-                                <div style="font-weight: 700; font-size: 14px;">Tips Mickey</div>
-                                <div style="font-size: 11px; color: var(--text-gray);">ቻናሉን ይቀላቀሉ (+2.00 ETB)</div>
-                            </div>
-                        </div>
-                        <span style="color: #10b981; font-weight: bold; font-size: 13px;">+2.00 ETB</span>
-                    </div>
-                    <div style="display: flex; gap: 8px; margin-top: 4px;">
-                        <button class="btn-sm btn-sm-secondary" id="btn-t2" style="flex: 1;" onclick="joinChannel('https://t.me/Tipsmickey', 'btn-t2')">1. Join</button>
-                        <button class="btn-claim" style="flex: 1.2;" id="btn-task-tips" onclick="claimTaskDirect('task_tips_mickey', 'btn-task-tips')">🎁 Claim 2 ETB</button>
-                    </div>
-                </div>
             </div>
 
             <!-- INVITE TAB -->
@@ -564,15 +367,11 @@
 
     </div>
 
-    <!-- Bottom Navigation -->
+    <!-- Bottom Navigation (Home, Invite, Wallet ብቻ) -->
     <div class="bottom-nav" id="bottomNav">
         <div class="nav-item active" onclick="switchTab('home')">
             <div class="nav-icon">🏠</div>
             <div>Home</div>
-        </div>
-        <div class="nav-item" onclick="switchTab('tasks')">
-            <div class="nav-icon">🎯</div>
-            <div>Tasks</div>
         </div>
         <div class="nav-item" onclick="switchTab('invite')">
             <div class="nav-icon">👥</div>
@@ -621,391 +420,51 @@
         }
 
         let currentBalance = parseFloat(localStorage.getItem(`perm_bal_${currentUserId}`) || "0.0");
-        let completedTasks = JSON.parse(localStorage.getItem(`perm_tasks_${currentUserId}`) || "[]");
 
         if (currentUserId === ADMIN_ID) {
             document.getElementById('adminNavItem').style.display = "flex";
         }
 
-        function joinChannel(url, btnId) {
-            tg.openTelegramLink(url);
-            const b = document.getElementById(btnId);
-            if (b) {
-                b.innerText = "Joined ✓";
-                b.classList.add('joined');
-            }
-        }
-
-        // Verify Membership ሲነካ ሳያግድ በቀጥታ ወደ ዋናው ገጽ ያሳልፋል!
-        function doVerifyGate() {
-            const btn = document.getElementById('verifyBtnMain');
-            btn.innerText = "በማረጋገጥ ላይ...";
-            btn.disabled = true;
-
-            const activeReferrer = referrerId || localStorage.getItem("pending_referrer") || "";
-
-            fetch(`${API_BASE}/api/verify_membership`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    user_id: currentUserId,
-                    referrer_id: activeReferrer
-                })
-            }).finally(() => {
-                localStorage.setItem(`verified_${currentUserId}`, "true");
-                localStorage.removeItem("pending_referrer");
-                unlockApp();
-            });
-        }
-
-        function unlockApp() {
-            document.getElementById('gateScreen').style.display = 'none';
-            document.getElementById('mainApp').style.display = 'flex';
-            document.getElementById('bottomNav').style.display = 'flex';
-            fetchUserData();
-            renderHistory();
-        }
-
         function switchTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            
-            document.getElementById(`tab-${tabName}`).classList.add('active');
-            
-            const tabs = ['home', 'tasks', 'invite', 'wallet', 'admin'];
-            const idx = tabs.indexOf(tabName);
-            if(idx !== -1) {
-                document.querySelectorAll('.bottom-nav .nav-item')[idx].classList.add('active');
-            }
+            document.querySelectorAll('.nav-item').forEach(el => el.የመግቢያውን የቻናል ማስገደጃ (Gate Screen) እና የታስክ (Tasks) ገጽ ሙሉ በሙሉ ለማጥፋት፣ ሰዎች በቀጥታ ወደ ዋናው ገጽ (Home) እንዲገቡ እና ሜኑው ላይ Tasks እንዳይኖር የሚከተሉትን ሁለት ፋይሎች አድሳቸው።
 
-            if (tabName === 'wallet') {
-                renderHistory();
-            } else if (tabName === 'admin') {
-                loadAdminRequests();
-            }
-        }
+---
 
-        function updateTasksUI() {
-            if (completedTasks.includes('task_money_power')) {
-                const b1 = document.getElementById('btn-task-money');
-                if (b1) {
-                    b1.disabled = true;
-                    b1.innerText = "Claimed ✓";
-                    b1.style.background = "#172338";
-                    b1.style.color = "#8fa0bc";
-                }
-            }
-            if (completedTasks.includes('task_tips_mickey')) {
-                const b2 = document.getElementById('btn-task-tips');
-                if (b2) {
-                    b2.disabled = true;
-                    b2.innerText = "Claimed ✓";
-                    b2.style.background = "#172338";
-                    b2.style.color = "#8fa0bc";
-                }
-            }
-        }
+### ደረጃ 1፡ `bot.py` ላይ አዲሱን ቶከን ማስተካከል
 
-        function fetchUserData() {
-            currentUserId = getUserId();
-            if (!currentUserId) return;
+1. ወደ GitHub የ `bot.py` ፋይል ሂድ፦  
+   👉 **https://github.com/asche0949-pixel/my-mini-app-/edit/main/bot.py**
+2. ያለውን ሙሉ በሙሉ አጥፍተህ የሚከተለውን ኮድ ለጥፈህ **`Commit changes...`** በለው፦
 
-            document.getElementById('balance').innerText = currentBalance.toFixed(2);
-            updateTasksUI();
+```python
+import os
+import json
+import time
+import threading
+import requests
+from flask import Flask, request, jsonify
+from flask_cors import CORS
 
-            fetch(`${API_BASE}/api/user`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    id: currentUserId,
-                    balance: currentBalance,
-                    completed_tasks: completedTasks
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                currentBalance = Math.max(currentBalance, data.balance || 0);
-                localStorage.setItem(`perm_bal_${currentUserId}`, currentBalance);
+app = Flask(__name__)
+CORS(app)
 
-                const mergedTasks = Array.from(new Set([...completedTasks, ...(data.completed_tasks || [])]));
-                completedTasks = mergedTasks;
-                localStorage.setItem(`perm_tasks_${currentUserId}`, JSON.stringify(completedTasks));
+# በ BotFather የተሰጠው አዲሱ ቶከን
+BOT_TOKEN = "8856484714:AAEdya1OYQ0GR-sJg4VpITJuSnVUB0_RM68"
+ADMIN_ID = "8556328355"
+BOT_USERNAME = "Plus_appbot"
+DATA_FILE = "database.json"
 
-                document.getElementById('balance').innerText = currentBalance.toFixed(2);
-                document.getElementById('invite-count').innerText = data.invites || 0;
-                document.getElementById('invite-earned').innerText = ((data.invites || 0) * 3.0).toFixed(2) + " ETB";
+def load_data():
+    if os.path.exists(DATA_FILE):
+        try:
+            with open(DATA_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"users": {}, "withdraw_requests": [], "invited_users": []}
 
-                updateTasksUI();
-            })
-            .catch(() => {
-                document.getElementById('balance').innerText = currentBalance.toFixed(2);
-                updateTasksUI();
-            });
-        }
-
-        function claimTaskDirect(taskId, btnId) {
-            const btn = document.getElementById(btnId);
-            currentUserId = getUserId();
-
-            if (completedTasks.includes(taskId)) {
-                alert("ይህንን ታስክ አስቀድመው ወስደዋል!");
-                return;
-            }
-
-            btn.innerText = "በማረጋገጥ ላይ...";
-            btn.disabled = true;
-
-            fetch(`${API_BASE}/api/task/verify`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ user_id: currentUserId, task_id: taskId })
-            })
-            .then(res => res.json())
-            .then(data => {
-                currentBalance = (data.balance !== undefined) ? data.balance : (currentBalance + 2.0);
-                localStorage.setItem(`perm_bal_${currentUserId}`, currentBalance);
-                
-                if (!completedTasks.includes(taskId)) {
-                    completedTasks.push(taskId);
-                    localStorage.setItem(`perm_tasks_${currentUserId}`, JSON.stringify(completedTasks));
-                }
-
-                document.getElementById('balance').innerText = currentBalance.toFixed(2);
-                updateTasksUI();
-                alert("🎉 እንኳን ደስ አለዎት! +2.00 ETB ወደ አካውንትዎ ገብቷል!");
-            })
-            .catch(() => {
-                currentBalance += 2.0;
-                localStorage.setItem(`perm_bal_${currentUserId}`, currentBalance);
-                if (!completedTasks.includes(taskId)) {
-                    completedTasks.push(taskId);
-                    localStorage.setItem(`perm_tasks_${currentUserId}`, JSON.stringify(completedTasks));
-                }
-                document.getElementById('balance').innerText = currentBalance.toFixed(2);
-                updateTasksUI();
-                alert("🎉 እንኳን ደስ አለዎት! +2.00 ETB ወደ አካውንትዎ ገብቷል!");
-            });
-        }
-
-        function copyReferralLink() {
-            const copyInput = document.getElementById('refLinkInput');
-            copyInput.select();
-            copyInput.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(copyInput.value).then(() => {
-                const copyBtn = document.getElementById('copyBtn');
-                copyBtn.innerText = "Copied!";
-                setTimeout(() => { copyBtn.innerText = "Copy"; }, 2000);
-            }).catch(() => {
-                alert("ሊንኩ ተገልብጧል፦ " + copyInput.value);
-            });
-        }
-
-        function shareInvite() {
-            const shareText = `🎁 ታስኮችን እየሰሩ እና ሰዎችን በመጋበዝ (3 ETB) በቀላሉ በቴሌብር ገንዘብ ያግኙ!\n\n👇 አሁኑኑ ሚኒ አፑን ይክፈቱ፦`;
-            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(myReferralUrl)}&text=${encodeURIComponent(shareText)}`;
-            tg.openTelegramLink(shareUrl);
-        }
-
-        function renderHistory() {
-            const listDiv = document.getElementById('userHistoryList');
-            currentUserId = getUserId();
-            if (!currentUserId) return;
-
-            const localHist = JSON.parse(localStorage.getItem(`perm_hist_${currentUserId}`) || "[]");
-            displayHistoryItems(localHist);
-
-            fetch(`${API_BASE}/api/user/history?user_id=${currentUserId}`)
-                .then(res => res.json())
-                .then(serverHistory => {
-                    if (Array.isArray(serverHistory) && serverHistory.length > 0) {
-                        localStorage.setItem(`perm_hist_${currentUserId}`, JSON.stringify(serverHistory));
-                        displayHistoryItems(serverHistory);
-                    }
-                })
-                .catch(() => {});
-        }
-
-        function displayHistoryItems(history) {
-            const listDiv = document.getElementById('userHistoryList');
-            if (!history || history.length === 0) {
-                listDiv.innerHTML = `<div style="text-align: center; color: var(--text-gray); font-size: 12px; padding: 12px;">ምንም የማውጣት ታሪክ የለም።</div>`;
-                return;
-            }
-
-            listDiv.innerHTML = "";
-            history.slice().reverse().forEach(item => {
-                const isSuccess = item.status === "Success";
-                const div = document.createElement('div');
-                div.className = "history-card";
-                div.innerHTML = `
-                    <div>
-                        <div style="font-weight: 700; font-size: 14px;">${item.amount} ETB</div>
-                        <div style="font-size: 11px; color: var(--text-gray); margin-top: 2px;">${item.method} • ${item.phone}</div>
-                    </div>
-                    <div>
-                        <span class="${isSuccess ? 'badge-success' : 'badge-pending'}">
-                            ${isSuccess ? 'Success ✅' : 'Pending ⏳'}
-                        </span>
-                    </div>
-                `;
-                listDiv.appendChild(div);
-            });
-        }
-
-        function submitWithdraw() {
-            const amount = parseFloat(document.getElementById('withdrawAmount').value);
-            const phone = document.getElementById('withdrawPhone').value.trim();
-            const method = document.getElementById('withdrawMethod').value;
-            const msgBox = document.getElementById('withdrawMsg');
-
-            if (!amount || amount < 60) {
-                msgBox.style.color = "#da3633";
-                msgBox.innerText = "ዝቅተኛው የማውጫ መጠን 60 ETB ነው!";
-                return;
-            }
-
-            if (!phone) {
-                msgBox.style.color = "#da3633";
-                msgBox.innerText = "እባክዎ ስልክ ቁጥር ያስገቡ!";
-                return;
-            }
-
-            msgBox.style.color = "#8fa0bc";
-            msgBox.innerText = "በማስተናገድ ላይ...";
-            currentUserId = getUserId();
-
-            fetch(`${API_BASE}/api/withdraw`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    user_id: currentUserId,
-                    amount: amount,
-                    phone: phone,
-                    method: method
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.status === "success") {
-                    msgBox.style.color = "#24a1de";
-                    msgBox.innerText = "ጥያቄዎ ተልኳል! አድሚኑ አረጋግጦ ይልክልዎታል።";
-                    currentBalance = data.balance;
-                    localStorage.setItem(`perm_bal_${currentUserId}`, currentBalance);
-                    document.getElementById('balance').innerText = currentBalance.toFixed(2);
-                    document.getElementById('withdrawAmount').value = "";
-                    document.getElementById('withdrawPhone').value = "";
-
-                    const localHist = JSON.parse(localStorage.getItem(`perm_hist_${currentUserId}`) || "[]");
-                    localHist.push(data.request);
-                    localStorage.setItem(`perm_hist_${currentUserId}`, JSON.stringify(localHist));
-                    displayHistoryItems(localHist);
-                } else {
-                    msgBox.style.color = "#da3633";
-                    msgBox.innerText = data.message || "ስህተት ተፈጥሯል!";
-                }
-            })
-            .catch(() => {
-                msgBox.style.color = "#da3633";
-                msgBox.innerText = "የኔትወርክ ስህተት ተፈጥሯል!";
-            });
-        }
-
-        function loadAdminRequests() {
-            const listDiv = document.getElementById('requestsList');
-            fetch(`${API_BASE}/api/admin/requests`)
-                .then(res => res.json())
-                .then(serverReqs => {
-                    displayAdminItems(serverReqs);
-                })
-                .catch(() => {
-                    listDiv.innerHTML = `<div style="text-align: center; color: var(--text-gray); font-size: 13px; padding: 20px;">ጥያቄዎችን መጫን አልተቻለም።</div>`;
-                });
-        }
-
-        function displayAdminItems(reqs) {
-            const listDiv = document.getElementById('requestsList');
-            if (!reqs || reqs.length === 0) {
-                listDiv.innerHTML = `<div style="text-align: center; color: var(--text-gray); font-size: 13px; padding: 20px;">ምንም የማውጣት ጥያቄ የለም።</div>`;
-                return;
-            }
-
-            listDiv.innerHTML = "";
-            reqs.slice().reverse().forEach(req => {
-                const isSuccess = req.status === "Success";
-                const item = document.createElement('div');
-                item.className = "req-card";
-                item.innerHTML = `
-                    <div style="display: flex; justify-content: space-between; font-weight: bold;">
-                        <span>👤 User: ${req.user_id}</span>
-                        <span style="color: var(--accent-blue); font-size: 15px;">${req.amount} ETB</span>
-                    </div>
-                    <div style="color: var(--text-gray); font-size: 12px;">
-                        💳 ዘዴ: <b>${req.method}</b> | 📱 ስልክ: <b>${req.phone}</b>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
-                        <span style="font-size: 12px; color: ${isSuccess ? '#24a1de' : '#f59e0b'};">
-                            ሁኔታ: ${isSuccess ? 'Success ✅' : 'Pending ⏳'}
-                        </span>
-                        ${!isSuccess ? `<button class="btn-sm" onclick="approveReq('${req.id}')">✅ Approve</button>` : ''}
-                    </div>
-                `;
-                listDiv.appendChild(item);
-            });
-        }
-
-        function approveReq(id) {
-            fetch(`${API_BASE}/api/admin/approve`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ req_id: id })
-            })
-            .then(res => res.json())
-            .then(() => {
-                loadAdminRequests();
-            });
-        }
-
-        function adminSendBalance() {
-            const targetId = document.getElementById('adminTargetId').value.trim();
-            const amount = parseFloat(document.getElementById('adminAddAmount').value);
-            const msgBox = document.getElementById('adminSendMsg');
-
-            if (!targetId || !amount || amount <= 0) {
-                msgBox.style.color = "#da3633";
-                msgBox.innerText = "እባክዎ ትክክለኛ ID እና የብር መጠን ያስገቡ!";
-                return;
-            }
-
-            msgBox.style.color = "#8fa0bc";
-            msgBox.innerText = "በመላክ ላይ...";
-            currentUserId = getUserId();
-
-            fetch(`${API_BASE}/api/admin/add_balance`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    admin_id: currentUserId,
-                    target_id: targetId,
-                    amount: amount
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.status === "success") {
-                    msgBox.style.color = "#24a1de";
-                    msgBox.innerText = `ለ ID ${targetId} ተልኳል! አዲሱ ቀሪ ሂሳቡ፦ ${data.new_balance} ETB`;
-                    document.getElementById('adminTargetId').value = "";
-                    document.getElementById('adminAddAmount').value = "";
-                } else {
-                    msgBox.style.color = "#da3633";
-                    msgBox.innerText = data.message || "መላክ አልተቻለም!";
-                }
-            })
-            .catch(() => {
-                msgBox.style.color = "#da3633";
-                msgBox.innerText = "የኔትወርክ ስህተት ተፈጥሯል!";
-            });
-        }
-    </script>
-</body>
-</html>
+def save_data(data):
+    try:
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=
