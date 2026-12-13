@@ -1,106 +1,1230 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07152f">
-<title>HARIF BIRR — Rewards</title>
-<style>
-:root{--bg:#07152f;--panel:#0d2145;--panel2:#102a55;--blue:#287bff;--cyan:#36d7f5;--text:#f4f8ff;--muted:#9db1d2;--line:rgba(158,190,240,.14);--green:#4de0ae}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#174a89 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-button,input{font:inherit}.app{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 100px}
-.top{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#06132c;font-weight:950;font-size:19px;box-shadow:0 8px 25px #168bff55}.brand b{letter-spacing:1.4px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}.avatar{width:38px;height:38px;border-radius:50%;background:#183966;border:1px solid #3b6eae;display:grid;place-items:center}
-.hero{padding:22px;border:1px solid #3a80ce55;border-radius:25px;background:linear-gradient(135deg,#1452a4 0%,#12346b 52%,#10244b 100%);position:relative;overflow:hidden;box-shadow:0 16px 38px #020b1e66}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-75px;top:-85px;background:#50dfff20}.eyebrow{font-size:12px;color:#c6e9ff}.balance-label{margin-top:20px;color:#c6d8f4;font-size:12px}.balance{font-size:35px;font-weight:850;letter-spacing:-1px;margin:5px 0 18px}.balance span{font-size:15px;color:#c9e9ff;font-weight:600}.hero-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#d4e6ff}.pill{border:1px solid #b4eaff55;background:#ffffff15;border-radius:30px;padding:7px 11px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:14px 0 24px}.stat{padding:15px;border-radius:18px;background:linear-gradient(145deg,#10294f,#0b1d3b);border:1px solid var(--line)}.stat .ico{font-size:18px}.stat strong{display:block;font-size:19px;margin:8px 0 2px}.stat small{color:var(--muted);font-size:11px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.section-head h2{font-size:16px;margin:0}.section-head a{font-size:11px;color:var(--cyan);text-decoration:none}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.action{border:1px solid var(--line);background:#0d2143;border-radius:17px;padding:13px 4px;text-align:center;color:var(--text);cursor:pointer}.action .ico{font-size:21px;display:block;margin-bottom:7px}.action span:last-child{font-size:10px;color:#c1d1e9}
-.task{display:flex;align-items:center;gap:12px;padding:13px;border-radius:17px;background:#0d2143;border:1px solid var(--line);margin:9px 0}.task-icon{width:42px;height:42px;border-radius:14px;background:#173b70;display:grid;place-items:center;font-size:19px}.task-info{flex:1;min-width:0}.task-info b{font-size:12px;display:block}.task-info small{font-size:10px;color:var(--muted)}.reward{font-size:11px;color:var(--green);font-weight:700;white-space:nowrap}
-.panel{padding:17px;border-radius:19px;background:#0d2143;border:1px solid var(--line);margin-top:12px}.invite{display:flex;gap:8px;margin-top:12px}.invite input{min-width:0;flex:1;background:#071831;border:1px solid var(--line);border-radius:12px;color:white;padding:11px;font-size:11px}.primary{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(110deg,var(--blue),#17bde5);color:#04142e;font-weight:800;cursor:pointer}
-.page{display:none}.page.active{display:block}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);padding:10px 8px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:#081832ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:5}.nav button{background:none;border:0;color:#8298bb;font-size:9px;padding:5px 0;cursor:pointer}.nav button span{display:block;font-size:19px;margin-bottom:4px}.nav button.active{color:var(--cyan)}
-.field{width:100%;padding:13px;border-radius:12px;background:#071831;border:1px solid var(--line);color:white;margin:8px 0 13px}.label{font-size:11px;color:var(--muted)}.notice{font-size:11px;color:#b9cbe7;line-height:1.7;padding:12px;border-radius:12px;background:#132d52;margin-top:13px}.rank{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);font-size:12px}.rank:last-child{border:0}.rank .num{color:var(--cyan);width:22px}.rank b{flex:1}.muted{color:var(--muted)}.tag{font-size:10px;color:var(--green)}
-footer{text-align:center;color:#61799e;font-size:10px;margin:25px 0 5px}
-@media(min-width:600px){body{padding:18px 0}.app{border:1px solid var(--line);border-radius:28px;min-height:calc(100vh - 36px);background:#081832}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SkillMoney - Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #181636;
+            --bg-bottom: #0d0c1d;
+            --card-bg: #161530;
+            --card-border: rgba(139, 147, 255, 0.14);
+            --gradient-primary: linear-gradient(135deg, #6c72ff 0%, #585ce5 50%, #4b4fd1 100%);
+            --gradient-glow: rgba(108, 114, 255, 0.35);
+            --btn-cyan: #21b8e8;
+            --text-white: #ffffff;
+            --text-muted: #989cc2;
+            --green-live: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 45%, #0a0918 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px 18px;
+        }
+
+        /* Floating Top Menu Button */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 8px;
+        }
+
+        .menu-dots {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* App Title on Home */
+        .brand-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: #6c72ff;
+            margin-bottom: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        /* Hero Gradient Card */
+        .hero-card {
+            background: var(--gradient-primary);
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 12px 32px -6px var(--gradient-glow);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: -40px;
+            width: 140px;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            filter: blur(20px);
+        }
+
+        .hero-subtitle {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .hero-balance {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .hero-balance small {
+            font-size: 15px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .hero-total {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Social Task Card */
+        .panel-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .tg-task-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .tg-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(33, 184, 232, 0.12);
+            border: 1px solid rgba(33, 184, 232, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #21b8e8;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .tg-task-header h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .tg-task-header p {
+            font-size: 12px;
+            color: #6c72ff;
+            font-weight: 600;
+        }
+
+        .dual-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .btn-cyan {
+            background: var(--btn-cyan);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-claim-dark {
+            background: #232248;
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-claim-dark.ready {
+            background: var(--gradient-primary);
+            color: #fff;
+        }
+
+        .helper-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Live Payouts */
+        .live-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--green-live);
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green-live);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--green-live);
+            animation: blink 1.4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .payout-row {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .payout-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wallet-mini-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(108, 114, 255, 0.14);
+            color: #7c82ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .payout-left h5 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .payout-left span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .payout-amount {
+            text-align: right;
+        }
+
+        .payout-amount strong {
+            display: block;
+            font-size: 15px;
+            color: #7c82ff;
+            font-weight: 800;
+        }
+
+        .payout-amount small {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* EARN PAGE GRID */
+        .page-heading {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .grid-task-card {
+            aspect-ratio: 1 / 1.05;
+            background: rgba(22, 21, 48, 0.75);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 16px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .grid-task-card:active {
+            transform: scale(0.96);
+        }
+
+        .grid-task-card.unlocked {
+            background: var(--gradient-primary);
+            box-shadow: 0 10px 25px -5px var(--gradient-glow);
+            border: none;
+        }
+
+        .task-num {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .grid-task-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .grid-task-label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .grid-task-card.locked .grid-task-label,
+        .grid-task-card.locked .grid-task-icon {
+            opacity: 0.38;
+        }
+
+        /* TOP LEADERBOARD PAGE */
+        .podium-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 1fr;
+            align-items: flex-end;
+            gap: 10px;
+            margin: 24px 0 20px;
+            text-align: center;
+        }
+
+        .podium-user {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .crown-icon {
+            font-size: 20px;
+            margin-bottom: 6px;
+            color: #7c82ff;
+        }
+
+        .podium-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            box-shadow: 0 6px 18px var(--gradient-glow);
+        }
+
+        .podium-user.first .podium-avatar {
+            width: 68px;
+            height: 68px;
+            font-size: 26px;
+        }
+
+        .podium-name {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .podium-amt {
+            font-size: 11px;
+            color: #7c82ff;
+            font-weight: 700;
+        }
+
+        .podium-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .podium-block {
+            width: 100%;
+            background: #100f26;
+            border-top: 1px solid var(--card-border);
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 14px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #7c82ff;
+        }
+
+        .rank-row {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .rank-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rank-num {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 700;
+            width: 18px;
+        }
+
+        .rank-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        /* INVITE PAGE */
+        .invite-banner {
+            background: var(--gradient-primary);
+            border-radius: 22px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 28px -6px var(--gradient-glow);
+        }
+
+        .gift-icon {
+            font-size: 36px;
+        }
+
+        .invite-banner span {
+            font-size: 12px;
+            opacity: 0.9;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .invite-banner strong {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .ref-url-box {
+            background: #100f24;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 13px;
+            color: #e2e8f0;
+            word-break: break-all;
+            margin: 10px 0 14px;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .social-btn {
+            background: #1a1938;
+            border: 1px solid var(--card-border);
+            color: #fff;
+            padding: 13px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .social-btn.primary {
+            background: var(--gradient-primary);
+            border: none;
+            font-weight: 700;
+        }
+
+        /* WITHDRAW PAGE */
+        .withdraw-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+
+        .history-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .min-notice {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .country-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .withdraw-form {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: #100f24;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .review-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .review-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(108, 114, 255, 0.2);
+            color: #8c92ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .stars {
+            color: #6c72ff;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* BOTTOM NAVIGATION BAR */
+        .bottom-nav {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 452px;
+            background: #14132b;
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 7px;
+            z-index: 100;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+        }
+
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 2px;
+            border-radius: 16px;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab.active {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 15px var(--gradient-glow);
+        }
+
+        .nav-tab svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-30px);
+            background: #6c72ff;
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 300;
+            box-shadow: 0 8px 25px rgba(108, 114, 255, 0.5);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
 </head>
 <body>
-<div class="app">
-  <header class="top">
-    <div class="brand"><div class="logo">H</div><div><b>HARIF BIRR</b><small>REWARDS PLATFORM</small></div></div>
-    <div class="avatar">👤</div>
-  </header>
 
-  <main>
-    <section id="home" class="page active">
-      <div class="hero">
-        <div class="eyebrow">✨ እንኳን ወደ HARIF BIRR በደህና መጡ</div>
-        <div class="balance-label">የሙከራ ባላንስ</div>
-        <div class="balance">0.00 <span>ETB</span></div>
-        <div class="hero-foot"><span>የመለያ ሁኔታ</span><span class="pill">● DEMO ACCOUNT</span></div>
-      </div>
-      <div class="stats">
-        <div class="stat"><div class="ico">🎯</div><strong>0</strong><small>የተጠናቀቁ ተግባሮች</small></div>
-        <div class="stat"><div class="ico">👥</div><strong>0</strong><small>የተጋበዙ ጓደኞች</small></div>
-      </div>
-      <div class="section-head"><h2>ፈጣን አገልግሎቶች</h2></div>
-      <div class="actions">
-        <button class="action" onclick="show('earn')"><span class="ico">🎁</span><span>Earn</span></button>
-        <button class="action" onclick="show('invite')"><span class="ico">🤝</span><span>Invite</span></button>
-        <button class="action" onclick="show('rank')"><span class="ico">🏆</span><span>Rank</span></button>
-        <button class="action" onclick="show('withdraw')"><span class="ico">💳</span><span>Withdraw</span></button>
-      </div>
-      <div class="section-head"><h2>የቀኑ ተግባሮች</h2><a href="#" onclick="show('earn');return false">ሁሉንም ይመልከቱ →</a></div>
-      <div class="task"><div class="task-icon">📺</div><div class="task-info"><b>የቪዲዮ ተግባር</b><small>የሙከራ ተግባር</small></div><div class="reward">+ 5 ETB*</div></div>
-      <div class="task"><div class="task-icon">📋</div><div class="task-info"><b>የቀን ተግባር</b><small>የሙከራ ተግባር</small></div><div class="reward">+ 3 ETB*</div></div>
-    </section>
+    <div id="toast" class="toast">+100 ETB ተጨምሯል!</div>
 
-    <section id="earn" class="page">
-      <div class="section-head"><h2>🎯 ተግባሮች</h2><span class="tag">DEMO</span></div>
-      <div class="task"><div class="task-icon">📺</div><div class="task-info"><b>Watch & Learn</b><small>የማሳያ ቪዲዮ ተግባር</small></div><div class="reward">+5 ETB*</div></div>
-      <div class="task"><div class="task-icon">📋</div><div class="task-info"><b>Daily Check-in</b><small>የቀን ምልክት ማድረግ</small></div><div class="reward">+3 ETB*</div></div>
-      <div class="task"><div class="task-icon">🧠</div><div class="task-info"><b>Learn Something</b><small>የትምህርት ተግባር</small></div><div class="reward">+2 ETB*</div></div>
-      <div class="notice">* እነዚህ የማሳያ ነጥቦች ብቻ ናቸው። እውነተኛ ገንዘብ አይደሉም፤ ሽልማት አይከፍሉም።</div>
-    </section>
+    <div class="container">
+        <div class="top-bar">
+            <div class="menu-dots" onclick="showToast('SkillMoney v2.0 Active')">⋮</div>
+        </div>
 
-    <section id="invite" class="page">
-      <div class="section-head"><h2>👥 ጓደኞችን ጋብዝ</h2></div>
-      <div class="panel"><div style="font-size:30px">🎉</div><h3>ከጓደኞችህ ጋር ተደሰት</h3><p class="muted" style="font-size:12px;line-height:1.7">የግብዣ ስርዓቱ ከBackend ጋር ሲገናኝ የግል ሊንክህ ይፈጠራል።</p><div class="invite"><input id="ref" value="Demo referral link" readonly><button class="primary" onclick="copyRef()">Copy</button></div></div>
-      <div class="stats"><div class="stat"><strong>0</strong><small>Invites</small></div><div class="stat"><strong>0 ETB</strong><small>Demo rewards</small></div></div>
-    </section>
+        <!-- 1. HOME PAGE (መነሻ) -->
+        <div id="page-home" class="page active">
+            <div class="brand-title">Skill Money</div>
 
-    <section id="rank" class="page">
-      <div class="section-head"><h2>🏆 Leaderboard</h2><span class="tag">DEMO DATA</span></div>
-      <div class="panel"><div class="rank"><span class="num">01</span><b>Harif Member</b><span class="muted">0 pts</span></div><div class="rank"><span class="num">02</span><b>New Member</b><span class="muted">0 pts</span></div><div class="rank"><span class="num">03</span><b>Top Member</b><span class="muted">0 pts</span></div></div>
-    </section>
+            <div class="hero-card">
+                <div class="hero-subtitle">🪙 ጠቅላላ ቀሪ ሂሳብ</div>
+                <div class="hero-balance"><span id="balanceDisplay">100</span> ETB <small>Birr</small></div>
+                <div class="hero-total">ጠቅላላ ገቢ: <span id="totalEarnedDisplay">100</span> ETB</div>
+            </div>
 
-    <section id="withdraw" class="page">
-      <div class="section-head"><h2>💳 Withdraw</h2><span class="tag">NOT LIVE</span></div>
-      <div class="panel">
-        <p class="muted" style="font-size:12px;line-height:1.7">ይህ የክፍያ ገጽ የUI ማሳያ ብቻ ነው። እውነተኛ ገንዘብ አይልክም እና የክፍያ መረጃ አይሰበስብም።</p>
-        <label class="label">የክፍያ አማራጭ</label>
-        <select class="field" disabled><option>Telebirr (Demo)</option><option>CBE Birr (Demo)</option></select>
-        <label class="label">የማሳያ መጠን</label><input class="field" placeholder="0.00 ETB" disabled>
-        <button class="primary" style="width:100%;opacity:.55" disabled>Withdraw ዝግ ነው</button>
-      </div>
-      <div class="notice">እውነተኛ ክፍያ ለማንቀሳቀስ የአዋቂ ኃላፊ ተሳትፎ፣ የተፈቀደ የክፍያ አቅራቢ እና ደህንነቱ የተጠበቀ Backend ያስፈልጋሉ።</div>
-    </section>
+            <div class="section-title">
+                <span>የማህበራዊ ተግባራት · 100 ETB ያግኙ</span>
+            </div>
 
-    <section id="admin" class="page">
-      <div class="section-head"><h2>🛠️ Admin Dashboard</h2><span class="tag">PREVIEW</span></div>
-      <div class="panel"><h3>Platform Overview</h3><div class="stats"><div class="stat"><strong>0</strong><small>Users</small></div><div class="stat"><strong>0</strong><small>Tasks</small></div></div><p class="muted" style="font-size:11px">ይህ የአስተዳዳሪ ገጽ ንድፍ ብቻ ነው። እውነተኛ Admin login እና permissions በBackend መጨመር አለባቸው።</p></div>
-    </section>
-  </main>
-  <footer>HARIF BIRR · UI PREVIEW · NOT A LIVE PAYMENT SERVICE</footer>
-</div>
-<nav class="nav">
-  <button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Home</button>
-  <button data-page="earn" onclick="show('earn')"><span>🎯</span>Earn</button>
-  <button data-page="invite" onclick="show('invite')"><span>👥</span>Invite</button>
-  <button data-page="rank" onclick="show('rank')"><span>🏆</span>Rank</button>
-  <button data-page="withdraw" onclick="show('withdraw')"><span>💳</span>Wallet</button>
-</nav>
-<script>
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
-function copyRef(){const x=document.getElementById('ref');x.select();x.setSelectionRange(0,99999);if(navigator.clipboard&&location.protocol==='https:'){navigator.clipboard.writeText(x.value).then(()=>alert('Demo link copied'));}else{document.execCommand('copy');alert('Demo link copied');}}
-</script>
+            <div class="panel-card">
+                <div class="tg-task-header">
+                    <div class="tg-icon-box">💬</div>
+                    <div>
+                        <h4>የTelegram ቻናሉን ይቀላቀሉ</h4>
+                        <p>+100 ETB · አንድ ጊዜ ብቻ</p>
+                    </div>
+                </div>
+                <div class="dual-buttons">
+                    <button class="btn-cyan" onclick="openChannel()">ክፈት ↗</button>
+                    <button class="btn-claim-dark" id="claimTgBtn" onclick="claimChannelReward()">100 ETB ይቀበሉ</button>
+                </div>
+                <div class="helper-note">መጀመሪያ ቻናሉን ይቀላቀሉ፣ ከዚያ ሽልማቱን ይቀበሉ::</div>
+            </div>
+
+            <div class="section-title">
+                <span>📈 የቀጥታ መውጪያዎች</span>
+                <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+            </div>
+
+            <div id="livePayoutsList">
+                <div class="payout-row">
+                    <div class="payout-left">
+                        <div class="wallet-mini-icon">👛</div>
+                        <div>
+                            <h5>Mekdes Tadesse ወጪ አድርጓል</h5>
+                            <span>በ CBE Birr · 8 ደቂቃ በፊት</span>
+                        </div>
+                    </div>
+                    <div class="payout-amount">
+                        <strong>2,000 ETB</strong>
+                        <small>Birr</small>
+                    </div>
+                </div>
+
+                <div class="payout-row">
+                    <div class="payout-left">
+                        <div class="wallet-mini-icon">👛</div>
+                        <div>
+                            <h5>Dawit Bekele ወጪ አድርጓል</h5>
+                            <span>በ Telebirr · 2 ደቂቃ በፊት</span>
+                        </div>
+                    </div>
+                    <div class="payout-amount">
+                        <strong>3,000 ETB</strong>
+                        <small>Birr</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. EARN PAGE (ተግባራት) -->
+        <div id="page-earn" class="page">
+            <h1 class="page-heading">ተግባራት</h1>
+            <div class="tasks-grid" id="tasksGrid"></div>
+        </div>
+
+        <!-- 3. TOP LEADERBOARD PAGE (ከፍተኛ ገቢ ያገኙ) -->
+        <div id="page-top" class="page">
+            <h1 class="page-heading" style="font-size: 22px; margin-bottom: 4px;">🏆 ከፍተኛ ገቢ ያገኙ</h1>
+            <p style="font-size: 12px; color: var(--text-muted);">Live leaderboard · በቀጥታ ይዘመናል</p>
+
+            <div class="podium-wrap">
+                <!-- #2 -->
+                <div class="podium-user">
+                    <div class="crown-icon">🥈</div>
+                    <div class="podium-avatar">A</div>
+                    <div class="podium-name">Aw***a</div>
+                    <div class="podium-amt">6****50 ETB</div>
+                    <div class="podium-sub">💳 107x</div>
+                    <div class="podium-block" style="height: 85px;">#2</div>
+                </div>
+
+                <!-- #1 -->
+                <div class="podium-user first">
+                    <div class="crown-icon">👑</div>
+                    <div class="podium-avatar">J</div>
+                    <div class="podium-name">J_***_</div>
+                    <div class="podium-amt">1*****50 ETB</div>
+                    <div class="podium-sub">💳 20x</div>
+                    <div class="podium-block" style="height: 115px;">#1</div>
+                </div>
+
+                <!-- #3 -->
+                <div class="podium-user">
+                    <div class="crown-icon">🥉</div>
+                    <div class="podium-avatar">A</div>
+                    <div class="podium-name">Ab***r</div>
+                    <div class="podium-amt">6****00 ETB</div>
+                    <div class="podium-sub">💳 9x</div>
+                    <div class="podium-block" style="height: 68px;">#3</div>
+                </div>
+            </div>
+
+            <div class="rank-row">
+                <div class="rank-left">
+                    <span class="rank-num">4</span>
+                    <div class="rank-circle">M</div>
+                    <div>
+                        <h4 style="font-size: 14px;">Me***y</h4>
+                        <span style="font-size: 11px; color: var(--text-muted);">💳 18 withdrawals</span>
+                    </div>
+                </div>
+                <strong style="color: #7c82ff; font-size: 14px;">5****00 ETB</strong>
+            </div>
+
+            <div class="rank-row">
+                <div class="rank-left">
+                    <span class="rank-num">5</span>
+                    <div class="rank-circle">M</div>
+                    <div>
+                        <h4 style="font-size: 14px;">Ma***s</h4>
+                        <span style="font-size: 11px; color: var(--text-muted);">💳 60 withdrawals</span>
+                    </div>
+                </div>
+                <strong style="color: #7c82ff; font-size: 14px;">4****00 ETB</strong>
+            </div>
+
+            <div class="rank-row">
+                <div class="rank-left">
+                    <span class="rank-num">6</span>
+                    <div class="rank-circle">B</div>
+                    <div>
+                        <h4 style="font-size: 14px;">Bi***a</h4>
+                        <span style="font-size: 11px; color: var(--text-muted);">💳 44 withdrawals</span>
+                    </div>
+                </div>
+                <strong style="color: #7c82ff; font-size: 14px;">4****50 ETB</strong>
+            </div>
+        </div>
+
+        <!-- 4. INVITE PAGE (ጋብዝ እና ያግኙ) -->
+        <div id="page-invite" class="page">
+            <h1 class="page-heading" style="margin-bottom: 4px;">ጋብዝ እና ያግኙ</h1>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">ለሚመዘገብ እያንዳንዱ ጓደኛ 100 ETB ያግኙ</p>
+
+            <div class="invite-banner">
+                <div class="gift-icon">🎁</div>
+                <div>
+                    <span>የግብዣ ሽልማት</span>
+                    <strong>100 ETB</strong>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <span style="font-size: 12px; color: var(--text-muted);">የግብዣ ሊንክ</span>
+                <div class="ref-url-box" id="refUrlText">https://t.me/SkillMoney01_bot/earn?startapp=ref_363E75D6</div>
+
+                <div class="social-grid">
+                    <button class="social-btn" onclick="shareSocial('tg')">✈️ Telegram</button>
+                    <button class="social-btn" onclick="shareSocial('wa')">💬 WhatsApp</button>
+                    <button class="social-btn" onclick="shareSocial('ms')">⚡ Messenger</button>
+                    <button class="social-btn" onclick="shareSocial('fb')">📘 Facebook</button>
+                    <button class="social-btn" onclick="copyInviteLink()">📋 Copy</button>
+                    <button class="social-btn primary" onclick="shareSocial('tg')">🔗 Share</button>
+                </div>
+            </div>
+
+            <div class="panel-card" style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 44px; height: 44px; border-radius: 14px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 20px;">👥</div>
+                    <div>
+                        <span style="font-size: 11px; color: var(--text-muted); display: block;">የተመዘገቡ ጓደኞች</span>
+                        <strong style="font-size: 20px;" id="invitedCount">0</strong>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 11px; color: var(--text-muted); display: block;">የተገኘ</span>
+                    <strong style="font-size: 18px; color: #7c82ff;"><span id="inviteEarned">0</span> ETB</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. WITHDRAW PAGE (Withdraw) -->
+        <div id="page-withdraw" class="page">
+            <div class="withdraw-header">
+                <div>
+                    <h1 class="page-heading" style="margin-bottom: 4px;">Withdraw</h1>
+                    <p style="font-size: 13px; color: var(--text-muted);">ዝቅተኛው 2,000 ETB · Ethiopian Birr</p>
+                </div>
+                <button class="history-pill" onclick="showToast('ገና የወጪ ታሪክ የለም')">🕒 History</button>
+            </div>
+
+            <div class="hero-card" style="text-align: left; padding: 22px; margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <span style="font-size: 30px;">👛</span>
+                    <div>
+                        <span style="font-size: 12px; opacity: 0.85; display: block;">ያለዎት ቀሪ ሂሳብ</span>
+                        <strong style="font-size: 32px; font-weight: 800;"><span id="withdrawBalanceDisplay">100</span> ETB</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="min-notice">ዝቅተኛው የመውጪያ መጠን 2,000 ETB ነው::</div>
+
+            <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">አገር ይምረጡ</div>
+            <div class="country-box">🇪🇹 Ethiopia</div>
+
+            <!-- Withdraw Action Form -->
+            <div class="withdraw-form">
+                <select class="form-input" id="paymentMethod">
+                    <option value="Telebirr">Telebirr (ቴሌብር)</option>
+                    <option value="CBE Birr">CBE Birr (የኢትዮጵያ ንግድ ባንክ)</option>
+                </select>
+                <input type="text" class="form-input" id="accountInput" placeholder="ስልክ ቁጥር ወይም አካውንት ያስገቡ">
+                <input type="number" class="form-input" id="amountInput" placeholder="መጠን (ቢያንስ 2,000 ETB)">
+                <button class="social-btn primary" style="width: 100%;" onclick="submitWithdraw()">ገንዘብ አውጣ (Withdraw)</button>
+            </div>
+
+            <div class="section-title">
+                <span>💬 የማህበረሰብ አስተያየቶች</span>
+                <span style="background: rgba(108,114,255,0.18); color: #8c92ff; padding: 4px 10px; border-radius: 12px; font-size: 12px;">⭐ 4.8 (100)</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin: -8px 0 14px;">መውጫቸውን የተቀበሉ ተጠቃሚዎች</p>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="review-user">
+                        <div class="review-avatar">RA</div>
+                        <div>
+                            <h4 style="font-size: 14px;">Rahel Alemayehu</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted);">12 min ago</span>
+                </div>
+                <p style="font-size: 13px; color: #cbd5e1;">5,400 ETB በCBE Birr በፍጥነት ደርሶኛል 🎉</p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="review-user">
+                        <div class="review-avatar">ND</div>
+                        <div>
+                            <h4 style="font-size: 14px;">Natnael Demissie</h4>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted);">28 min ago</span>
+                </div>
+                <p style="font-size: 13px; color: #cbd5e1;">3,200 ETB በTelebirr አሁን ወጪ አድርጌ ተቀብያለሁ! እናመሰግናለን Skill Money!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM 5-TAB NAVIGATION -->
+    <div class="bottom-nav">
+        <div class="nav-tab active" data-tab="home" onclick="switchTab('home')">
+            <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+            <span>መነሻ</span>
+        </div>
+        <div class="nav-tab" data-tab="earn" onclick="switchTab('earn')">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Earn</span>
+        </div>
+        <div class="nav-tab" data-tab="top" onclick="switchTab('top')">
+            <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+            <span>Top</span>
+        </div>
+        <div class="nav-tab" data-tab="invite" onclick="switchTab('invite')">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>ጋብዝ</span>
+        </div>
+        <div class="nav-tab" data-tab="withdraw" onclick="switchTab('withdraw')">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Withdraw</span>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.setHeaderColor('#181636');
+        tg.setBackgroundColor('#0a0918');
+
+        // Load or Initialize State
+        let state = JSON.parse(localStorage.getItem('skillMoneyState')) || {
+            balance: 100,
+            totalEarned: 100,
+            channelOpened: false,
+            channelClaimed: false,
+            unlockedStage: 1 // 1 to 8
+        };
+
+        // Set Telegram User Referral ID if available
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            const uid = tg.initDataUnsafe.user.id;
+            document.getElementById('refUrlText').innerText = `https://t.me/SkillMoney01_bot/earn?startapp=ref_${uid}`;
+        }
+
+        function saveState() {
+            localStorage.setItem('skillMoneyState', JSON.stringify(state));
+            renderApp();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+            setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+            document.getElementById(`page-${tabName}`).classList.add('active');
+            document.querySelector(`.nav-tab[data-tab="${tabName}"]`).classList.add('active');
+            if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+        }
+
+        // Social Channel Task
+        function openChannel() {
+            window.open('https://t.me/PlusTechHub', '_blank');
+            state.channelOpened = true;
+            saveState();
+            showToast('ቻናሉ ተከፍቷል! አሁን 100 ETB ይቀበሉ የሚለውን ይጫኑ');
+        }
+
+        function claimChannelReward() {
+            if (state.channelClaimed) {
+                showToast('ይህን ሽልማት ቀድመው ተቀብለዋል!');
+                return;
+            }
+            if (!state.channelOpened) {
+                showToast('መጀመሪያ "ክፈት" የሚለውን ተጭነው ቻናሉን ይቀላቀሉ!');
+                return;
+            }
+            state.channelClaimed = true;
+            state.balance += 100;
+            state.totalEarned += 100;
+            saveState();
+            showToast('+100 ETB በተሳካ ሁኔታ ተቀብለዋል! 🎉');
+        }
+
+        // 8-Step Progressive Ad Tasks on Earn Page
+        function renderTasksGrid() {
+            const grid = document.getElementById('tasksGrid');
+            grid.innerHTML = '';
+
+            for (let i = 1; i <= 8; i++) {
+                const isUnlocked = i === state.unlockedStage;
+                const isCompleted = i < state.unlockedStage;
+
+                const card = document.createElement('div');
+                card.className = `grid-task-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+
+                let icon = '🔒';
+                let label = 'ተቆልፏል';
+
+                if (isUnlocked) {
+                    icon = '▶️';
+                    label = 'Ad ይመልከቱ';
+                } else if (isCompleted) {
+                    icon = '✅';
+                    label = 'ተጠናቋል (+50)';
+                }
+
+                card.innerHTML = `
+                    <span class="task-num">#${i}</span>
+                    <div class="grid-task-icon">${icon}</div>
+                    <div class="grid-task-label">${label}</div>
+                `;
+
+                card.onclick = () => {
+                    if (isUnlocked) {
+                        state.balance += 50;
+                        state.totalEarned += 50;
+                        state.unlockedStage += 1;
+                        saveState();
+                        showToast(`ተግባር #${i} ተጠናቋል! +50 ETB ተጨምሯል`);
+                    } else if (isCompleted) {
+                        showToast('ይህ ተግባር ተጠናቋል!');
+                    } else {
+                        showToast(`በቅድሚያ ተግባር #${state.unlockedStage} ን ያጠናቅቁ!`);
+                    }
+                };
+
+                grid.appendChild(card);
+            }
+        }
+
+        // Copy & Share Referral
+        function copyInviteLink() {
+            const link = document.getElementById('refUrlText').innerText;
+            navigator.clipboard.writeText(link);
+            showToast('የግብዣ ሊንክ ኮፒ ሆኗል! 📋');
+        }
+
+        function shareSocial(platform) {
+            const link = encodeURIComponent(document.getElementById('refUrlText').innerText);
+            const text = encodeURIComponent('💰 በ SkillMoney በቀላሉ በቀን እስከ 2,000 ETB ይስሩ! አሁኑኑ ይቀላቀሉ 👇');
+            let url = `https://t.me/share/url?url=${link}&text=${text}`;
+            if (platform === 'wa') url = `https://api.whatsapp.com/send?text=${text}%20${link}`;
+            if (platform === 'fb') url = `https://www.facebook.com/sharer/sharer.php?u=${link}`;
+            window.open(url, '_blank');
+        }
+
+        // Withdraw Validation
+        function submitWithdraw() {
+            const acc = document.getElementById('accountInput').value.trim();
+            const amt = parseFloat(document.getElementById('amountInput').value);
+
+            if (!acc) {
+                showToast('እባክዎ ስልክ ቁጥር ወይም አካውንት ያስገቡ!');
+                return;
+            }
+            if (isNaN(amt) || amt < 2000) {
+                showToast('ዝቅተኛው የመውጪያ መጠን 2,000 ETB ነው!');
+                return;
+            }
+            if (amt > state.balance) {
+                showToast('በቂ ቀሪ ሂሳብ የለዎትም!');
+                return;
+            }
+
+            state.balance -= amt;
+            saveState();
+            document.getElementById('amountInput').value = '';
+            showToast('የመውጪያ ጥያቄዎ በተሳካ ሁኔታ ተልኳል! 🎉');
+        }
+
+        function renderApp() {
+            document.getElementById('balanceDisplay').innerText = state.balance.toLocaleString();
+            document.getElementById('totalEarnedDisplay').innerText = state.totalEarned.toLocaleString();
+            document.getElementById('withdrawBalanceDisplay').innerText = state.balance.toLocaleString();
+
+            const claimBtn = document.getElementById('claimTgBtn');
+            if (state.channelClaimed) {
+                claimBtn.innerText = 'ተቀብለዋል ✓';
+                claimBtn.classList.remove('ready');
+            } else if (state.channelOpened) {
+                claimBtn.classList.add('ready');
+            }
+
+            renderTasksGrid();
+        }
+
+        // Live Payout Simulator (Updates every 9 seconds)
+        const sampleUsers = [
+            { name: 'Birtukan Alemu', method: 'Telebirr', amt: '2,500 ETB' },
+            { name: 'Henok Girma', method: 'CBE Birr', amt: '4,000 ETB' },
+            { name: 'Selamawit Tadesse', method: 'Telebirr', amt: '2,000 ETB' },
+            { name: 'Yohannes Kebede', method: 'CBE Birr', amt: '5,000 ETB' }
+        ];
+        let simIndex = 0;
+        setInterval(() => {
+            const list = document.getElementById('livePayoutsList');
+            const u = sampleUsers[simIndex % sampleUsers.length];
+            simIndex++;
+            const row = document.createElement('div');
+            row.className = 'payout-row';
+            row.style.animation = 'fadeIn 0.4s ease';
+            row.innerHTML = `
+                <div class="payout-left">
+                    <div class="wallet-mini-icon">👛</div>
+                    <div>
+                        <h5>${u.name} ወጪ አድርጓል</h5>
+                        <span>በ ${u.method} · አሁን</span>
+                    </div>
+                </div>
+                <div class="payout-amount">
+                    <strong>${u.amt}</strong>
+                    <small>Birr</small>
+                </div>
+            `;
+            list.insertBefore(row, list.firstChild);
+            if (list.children.length > 3) list.removeChild(list.lastChild);
+        }, 9000);
+
+        renderApp();
+    </script>
 </body>
 </html>
